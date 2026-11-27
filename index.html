@@ -1,0 +1,2856 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F4EB">
+<meta name="description" content="VELIORA. A little more luminous. Discover six signature lip gloss shades.">
+<title>VELIORA | A Little More Luminous</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#F8F4EB;
+  --cream-deep:#EFE5D9;
+  --blush:#EAD2C8;
+  --rose:#C77E7B;
+  --rose-dark:#945B58;
+  --brown:#302523;
+  --brown-light:#493631;
+  --gold:#B99A72;
+  --muted:#8A7770;
+  --white:#FFFCF7;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+  --width:1440px;
+  --ease:.35s ease;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  background:var(--cream);
+  color:var(--brown);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+body.cart-open,body.menu-open{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:2px solid var(--rose-dark);
+  outline-offset:4px;
+}
+.container{width:min(90%,var(--width));margin-inline:auto}
+
+.eyebrow{
+  color:var(--rose-dark);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+}
+.heading{
+  font-family:var(--serif);
+  font-size:clamp(48px,6vw,82px);
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:-.025em;
+}
+.description{
+  max-width:440px;
+  margin-top:22px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.gold-line{width:48px;height:1px;margin:25px 0;background:var(--gold)}
+
+.button{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  min-height:49px;
+  padding:0 27px;
+  border:1px solid var(--brown);
+  background:var(--brown);
+  color:var(--white);
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  transition:var(--ease);
+}
+.button:hover{background:transparent;color:var(--brown)}
+.button-light{border-color:var(--white);background:var(--white);color:var(--brown)}
+.button-light:hover{background:transparent;color:white}
+.button-outline{background:transparent;color:var(--brown)}
+.button-outline:hover{background:var(--brown);color:white}
+.button-rose{border-color:var(--rose-dark);background:var(--rose-dark);color:white}
+.button-rose:hover{background:transparent;color:var(--rose-dark)}
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Announcement and navigation */
+
+.announcement{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:32px;
+  padding:5px 15px;
+  background:var(--brown);
+  color:#F4E6D9;
+  font-size:8px;
+  letter-spacing:.2em;
+  text-align:center;
+  text-transform:uppercase;
+}
+.header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid rgba(185,154,114,.2);
+  background:rgba(248,244,235,.96);
+  backdrop-filter:blur(18px);
+}
+.nav{
+  width:min(94%,var(--width));
+  min-height:88px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:27px;
+  list-style:none;
+}
+.nav-links a,.nav-right>a{
+  position:relative;
+  font-size:9px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.nav-links a::after{
+  position:absolute;
+  bottom:-7px;
+  left:0;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  content:"";
+  transition:width var(--ease);
+}
+.nav-links a:hover::after{width:100%}
+.brand{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:180px;
+  height:76px;
+}
+.brand img{width:100%;height:100%;object-fit:contain}
+.nav-right{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:25px;
+}
+.cart-button{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border:0;
+  background:transparent;
+  color:var(--brown);
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.cart-count{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  background:var(--brown);
+  color:white;
+  font-size:9px;
+}
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border:0;
+  background:transparent;
+}
+.menu-toggle span{
+  display:block;
+  width:22px;
+  height:1px;
+  margin:6px auto;
+  background:var(--brown);
+}
+
+/* Hero */
+
+.hero{
+  position:relative;
+  min-height:min(790px,85vh);
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:#704B39;
+}
+.hero-image{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+}
+.hero::after{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(
+    90deg,
+    rgba(38,24,20,.67),
+    rgba(38,24,20,.32) 47%,
+    rgba(38,24,20,.02)
+  );
+  content:"";
+}
+.hero-content{
+  width:min(90%,var(--width));
+  margin:auto;
+  padding:100px 0;
+  color:white;
+}
+.hero .eyebrow{color:#F0D9C1}
+.hero h1{
+  max-width:690px;
+  margin-top:24px;
+  font-family:var(--serif);
+  font-size:clamp(68px,10vw,132px);
+  font-weight:300;
+  line-height:.82;
+  letter-spacing:-.045em;
+}
+.hero h1 em{
+  display:block;
+  color:#F0D6C1;
+  font-weight:300;
+}
+.hero-copy{
+  max-width:390px;
+  margin:30px 0 34px;
+  color:rgba(255,255,255,.9);
+  font-size:12px;
+  line-height:2;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .button-outline{border-color:white;color:white}
+.hero .button-outline:hover{background:white;color:var(--brown)}
+.hero-note{
+  position:absolute;
+  right:5%;
+  bottom:30px;
+  color:white;
+  font-size:8px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+/* Brand statement */
+
+.statement{
+  padding:115px 20px;
+  text-align:center;
+}
+.statement h2{
+  max-width:920px;
+  margin:25px auto 0;
+  font-family:var(--serif);
+  font-size:clamp(42px,6vw,78px);
+  font-weight:400;
+  line-height:1.1;
+}
+.statement h2 em{color:var(--rose)}
+.statement p{
+  max-width:520px;
+  margin:25px auto 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+/* Shop */
+
+.shop{
+  padding:105px 0 120px;
+  background:var(--white);
+}
+.shop-heading{
+  max-width:650px;
+  margin:0 auto 55px;
+  text-align:center;
+}
+.shop-heading .description{margin-inline:auto}
+.shop-product-image{
+  width:100%;
+  max-height:760px;
+  margin:auto;
+  object-fit:cover;
+  object-position:center;
+}
+.shop-product-intro{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+  margin:55px 0 65px;
+}
+.shop-product-intro h3{
+  font-family:var(--serif);
+  font-size:clamp(38px,5vw,62px);
+  font-weight:400;
+  line-height:1;
+}
+.shop-product-intro p{
+  max-width:440px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.shade-heading{
+  margin-bottom:25px;
+  text-align:center;
+}
+.shade-heading h3{
+  font-family:var(--serif);
+  font-size:37px;
+  font-weight:400;
+}
+.shade-heading p{
+  margin-top:5px;
+  color:var(--muted);
+  font-size:11px;
+}
+.shade-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+.shade-card{
+  min-width:0;
+  border:1px solid rgba(48,37,35,.09);
+  background:#FBF7F0;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.shade-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(48,37,35,.1);
+}
+.shade-card.selected{
+  outline:2px solid var(--rose-dark);
+  outline-offset:3px;
+}
+.shade-image-wrap{
+  position:relative;
+  overflow:hidden;
+  background:var(--shade);
+}
+.shade-image{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  transition:transform .6s ease;
+}
+.shade-card:hover .shade-image{transform:scale(1.035)}
+.shade-info{padding:20px 22px 23px}
+.shade-topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.shade-name{
+  font-family:var(--serif);
+  font-size:31px;
+  font-weight:500;
+  line-height:1.1;
+}
+.shade-family{
+  color:var(--rose-dark);
+  font-size:8px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.shade-description{
+  min-height:65px;
+  margin-top:10px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+.shade-personality{
+  margin-top:10px;
+  color:var(--brown);
+  font-family:var(--serif);
+  font-size:18px;
+  font-style:italic;
+}
+.shade-code{
+  display:block;
+  margin-top:8px;
+  color:#A18F84;
+  font-size:8px;
+  letter-spacing:.08em;
+}
+.shade-select{
+  width:100%;
+  margin-top:17px;
+  padding:12px;
+  border:1px solid rgba(48,37,35,.3);
+  background:transparent;
+  color:var(--brown);
+  font-size:9px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  transition:var(--ease);
+}
+.shade-select:hover,
+.shade-card.selected .shade-select{
+  background:var(--brown);
+  color:white;
+}
+.shop-actions{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-top:42px;
+}
+.selected-shade-label{
+  color:var(--muted);
+  font-size:11px;
+}
+.selected-shade-label strong{
+  color:var(--brown);
+  font-weight:600;
+}
+
+/* Quiz */
+
+.quiz-section{
+  padding:110px 20px;
+  background:#EEDBD1;
+}
+.quiz-wrap{
+  width:min(760px,100%);
+  margin:auto;
+  text-align:center;
+}
+.quiz-wrap h2{
+  margin-top:12px;
+  font-family:var(--serif);
+  font-size:clamp(48px,7vw,78px);
+  font-weight:400;
+  line-height:1;
+}
+.quiz-intro{
+  max-width:470px;
+  margin:20px auto 35px;
+  color:#79645E;
+  font-size:12px;
+  line-height:2;
+}
+.quiz-card{
+  padding:clamp(25px,5vw,55px);
+  background:var(--cream);
+  text-align:left;
+}
+.quiz-progress{
+  height:2px;
+  margin-bottom:30px;
+  background:#E5D7CC;
+}
+.quiz-progress-bar{
+  width:20%;
+  height:100%;
+  background:var(--rose-dark);
+  transition:width .3s ease;
+}
+.quiz-step{display:none}
+.quiz-step.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.quiz-step-number{
+  color:var(--rose-dark);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.quiz-question{
+  margin:12px 0 25px;
+  font-family:var(--serif);
+  font-size:34px;
+  font-weight:400;
+  line-height:1.1;
+}
+.quiz-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.quiz-option{
+  min-height:65px;
+  padding:14px;
+  border:1px solid #DCCFC3;
+  background:transparent;
+  color:var(--brown);
+  text-align:left;
+  font-size:11px;
+  transition:var(--ease);
+}
+.quiz-option:hover,
+.quiz-option.chosen{
+  border-color:var(--rose-dark);
+  background:#F2E4DC;
+}
+.quiz-controls{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:28px;
+}
+.quiz-controls button{min-width:120px}
+.quiz-controls button:disabled{
+  cursor:not-allowed;
+  opacity:.35;
+}
+.quiz-result{
+  display:none;
+  padding:15px 0;
+  text-align:center;
+}
+.quiz-result.show{
+  display:block;
+  animation:fadeIn .4s ease;
+}
+.quiz-result img{
+  width:min(100%,330px);
+  height:270px;
+  margin:25px auto 20px;
+  object-fit:cover;
+}
+.quiz-result h3{
+  font-family:var(--serif);
+  font-size:48px;
+  font-weight:400;
+}
+.quiz-result p{
+  max-width:450px;
+  margin:12px auto 24px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+.quiz-result .eyebrow{display:block}
+
+/* Editorial sections */
+
+.detail-feature{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:650px;
+  background:var(--cream-deep);
+}
+.detail-feature-image{
+  min-height:600px;
+  overflow:hidden;
+}
+.detail-feature-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.detail-feature-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:clamp(40px,8vw,115px);
+}
+.detail-feature-copy h2{
+  margin-top:18px;
+  font-family:var(--serif);
+  font-size:clamp(48px,6vw,78px);
+  font-weight:400;
+  line-height:.98;
+}
+.detail-feature-copy p{
+  max-width:390px;
+  margin:24px 0 30px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+.intimacy{
+  padding:115px 0;
+  background:#EEDBD1;
+}
+.intimacy-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.intimacy-image{
+  width:100%;
+  height:680px;
+  object-fit:cover;
+  object-position:center;
+}
+.intimacy-copy h2{
+  margin-top:18px;
+  font-family:var(--serif);
+  font-size:clamp(55px,7vw,88px);
+  font-weight:400;
+  line-height:.92;
+}
+.intimacy-copy p{
+  max-width:420px;
+  margin-top:25px;
+  color:#78645C;
+  font-size:12px;
+  line-height:2;
+}
+.kiss-note{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:32px;
+  padding:13px 19px;
+  border:1px solid rgba(142,85,85,.4);
+  color:var(--rose-dark);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.kiss-note span{
+  font-family:var(--serif);
+  font-size:23px;
+}
+
+.lip-detail{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:580px;
+  background:var(--brown);
+  color:var(--white);
+}
+.lip-detail-image{
+  min-height:550px;
+  overflow:hidden;
+}
+.lip-detail-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.lip-detail-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(40px,8vw,110px);
+}
+.lip-detail-copy .eyebrow{color:#D9BDA0}
+.lip-detail-copy h2{
+  margin-top:18px;
+  font-family:var(--serif);
+  font-size:clamp(48px,6vw,78px);
+  font-weight:400;
+  line-height:.98;
+}
+.lip-detail-copy p{
+  max-width:390px;
+  margin-top:25px;
+  color:#D5C5BA;
+  font-size:12px;
+  line-height:2;
+}
+
+/* Founder */
+
+.founder-page{
+  padding:120px 0;
+  background:#F2E8DE;
+}
+.founder-grid{
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:clamp(45px,9vw,130px);
+  align-items:center;
+}
+.founder-image-wrap{position:relative}
+.founder-main{
+  width:100%;
+  height:700px;
+  object-fit:cover;
+  object-position:center 18%;
+}
+.founder-copy h2{
+  margin:18px 0 22px;
+  font-family:var(--serif);
+  font-size:clamp(50px,6vw,80px);
+  font-weight:400;
+  line-height:.95;
+}
+.founder-copy p{
+  max-width:450px;
+  margin-bottom:16px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2.1;
+}
+.founder-copy .founder-intro{
+  color:var(--brown);
+  font-family:var(--serif);
+  font-size:23px;
+  line-height:1.5;
+}
+.signature{
+  margin-top:27px;
+  color:var(--rose-dark);
+  font-family:var(--serif);
+  font-size:34px;
+  font-style:italic;
+}
+.founder-title{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.founder-quote{
+  margin-top:35px;
+  padding:25px 28px;
+  border-left:1px solid var(--gold);
+  background:rgba(255,255,255,.35);
+}
+.founder-quote p{
+  margin:0;
+  color:var(--brown);
+  font-family:var(--serif);
+  font-size:24px;
+  font-style:italic;
+  line-height:1.4;
+}
+
+/* Editorial gallery */
+
+.editorial{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:690px;
+  background:var(--brown-light);
+  color:white;
+}
+.editorial-image{
+  min-height:620px;
+  overflow:hidden;
+}
+.editorial-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.editorial-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:clamp(45px,8vw,110px);
+}
+.editorial-copy .eyebrow{color:#E3C5A6}
+.editorial-copy h2{
+  margin:20px 0;
+  font-family:var(--serif);
+  font-size:clamp(50px,6vw,84px);
+  font-weight:400;
+  line-height:.95;
+}
+.editorial-copy p{
+  max-width:390px;
+  margin-bottom:30px;
+  color:rgba(255,255,255,.8);
+  font-size:12px;
+  line-height:2;
+}
+.story-strip{
+  padding:105px 0;
+  background:var(--white);
+}
+.story-strip-heading{
+  margin-bottom:45px;
+  text-align:center;
+}
+.story-strip-heading h2{
+  margin-top:12px;
+  font-family:var(--serif);
+  font-size:clamp(42px,5vw,65px);
+  font-weight:400;
+}
+.story-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-bottom:25px;
+}
+.story-card{
+  position:relative;
+  min-height:560px;
+  overflow:hidden;
+  background:var(--cream-deep);
+}
+.story-card img{
+  width:100%;
+  height:100%;
+  min-height:560px;
+  object-fit:cover;
+  transition:transform .8s ease;
+}
+.story-card:hover img{transform:scale(1.035)}
+.story-caption{
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  padding:45px 30px 25px;
+  background:linear-gradient(transparent,rgba(35,23,20,.65));
+  color:white;
+}
+.story-caption span{
+  font-size:8px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.story-caption h3{
+  margin-top:5px;
+  font-family:var(--serif);
+  font-size:34px;
+  font-weight:400;
+  line-height:1;
+}
+.full-image{
+  position:relative;
+  height:min(780px,75vw);
+  min-height:440px;
+  overflow:hidden;
+  background:#76503D;
+}
+.full-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.full-image::after{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(30,20,17,.38),transparent 55%);
+  content:"";
+}
+.full-image-caption{
+  position:absolute;
+  right:6%;
+  bottom:40px;
+  z-index:1;
+  max-width:430px;
+  color:white;
+  font-family:var(--serif);
+  font-size:clamp(38px,5vw,65px);
+  line-height:.98;
+  text-align:right;
+}
+
+/* Newsletter and footer */
+
+.newsletter{
+  padding:100px 20px;
+  background:#EAD5CA;
+  text-align:center;
+}
+.newsletter h2{
+  margin-top:15px;
+  font-family:var(--serif);
+  font-size:clamp(45px,6vw,75px);
+  font-weight:400;
+}
+.newsletter p{
+  max-width:440px;
+  margin:15px auto 30px;
+  color:#79645E;
+  font-size:12px;
+  line-height:1.9;
+}
+.newsletter-form{
+  display:flex;
+  width:min(100%,490px);
+  margin:auto;
+  border-bottom:1px solid #8C6D63;
+}
+.newsletter-form input{
+  flex:1;
+  min-width:0;
+  padding:15px 5px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--brown);
+  font-size:11px;
+}
+.newsletter-form input::placeholder{
+  color:#846E66;
+  letter-spacing:.1em;
+}
+.newsletter-form button{
+  padding:10px 14px;
+  border:0;
+  background:transparent;
+  color:var(--brown);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.newsletter-message{
+  min-height:24px;
+  margin-top:15px;
+  color:var(--rose-dark);
+  font-size:11px;
+}
+.footer{
+  padding:75px 0 25px;
+  background:var(--brown);
+  color:#F5ECE4;
+}
+.footer-main{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:50px;
+  padding-bottom:65px;
+}
+.footer-brand img{
+  width:190px;
+  max-height:90px;
+  object-fit:contain;
+}
+.footer-brand p{
+  max-width:250px;
+  margin-top:18px;
+  color:#C9B9AF;
+  font-family:var(--serif);
+  font-size:25px;
+  font-style:italic;
+}
+.footer-column h4{
+  margin-bottom:20px;
+  color:#D8BD9A;
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.footer-column ul{list-style:none}
+.footer-column li{
+  margin:11px 0;
+  color:#C9B9AF;
+  font-size:11px;
+}
+.footer-column a:hover{color:white}
+.footer-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding-top:25px;
+  border-top:1px solid rgba(255,255,255,.13);
+  color:#AD9A90;
+  font-size:9px;
+  letter-spacing:.08em;
+}
+
+/* Cart drawer */
+
+.cart-overlay{
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  background:rgba(28,19,17,.48);
+  opacity:0;
+  visibility:hidden;
+  transition:var(--ease);
+}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-drawer{
+  position:fixed;
+  top:0;
+  right:0;
+  z-index:2001;
+  display:flex;
+  flex-direction:column;
+  width:min(440px,100%);
+  height:100dvh;
+  padding:28px;
+  background:var(--cream);
+  transform:translateX(100%);
+  transition:transform .4s ease;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:20px;
+  border-bottom:1px solid #E3D7CA;
+}
+.cart-header h2{
+  font-family:var(--serif);
+  font-size:34px;
+  font-weight:400;
+}
+.close-cart{
+  width:35px;
+  height:35px;
+  border:0;
+  background:transparent;
+  color:var(--brown);
+  font-size:25px;
+}
+.cart-items{
+  flex:1;
+  overflow-y:auto;
+  padding:20px 0;
+}
+.empty-cart{
+  padding:55px 10px;
+  color:var(--muted);
+  font-family:var(--serif);
+  font-size:26px;
+  text-align:center;
+}
+.cart-item{
+  display:grid;
+  grid-template-columns:65px 1fr auto;
+  gap:14px;
+  align-items:center;
+  padding:15px 0;
+  border-bottom:1px solid #E3D7CA;
+}
+.cart-item-swatch{
+  width:65px;
+  height:65px;
+  background:var(--item-color);
+}
+.cart-item h3{
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:500;
+}
+.cart-item p{
+  color:var(--muted);
+  font-size:10px;
+}
+.cart-item-price{font-size:11px}
+.quantity-controls{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:8px;
+}
+.quantity-controls button{
+  width:23px;
+  height:23px;
+  border:1px solid #D6C5B7;
+  background:transparent;
+  color:var(--brown);
+}
+.quantity-controls span{font-size:11px}
+.remove-item{
+  margin-left:8px;
+  border:0!important;
+  color:var(--rose-dark)!important;
+  font-size:9px;
+}
+.cart-footer{
+  padding-top:20px;
+  border-top:1px solid #E3D7CA;
+}
+.cart-total{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:18px;
+  font-family:var(--serif);
+  font-size:26px;
+}
+.cart-footer .button{width:100%}
+.cart-note{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:9px;
+  text-align:center;
+}
+
+/* Pretend checkout */
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:3000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:rgba(28,19,17,.65);
+  opacity:0;
+  visibility:hidden;
+  transition:var(--ease);
+}
+.modal-backdrop.open{opacity:1;visibility:visible}
+.checkout-modal{
+  width:min(540px,100%);
+  max-height:90dvh;
+  overflow-y:auto;
+  padding:40px;
+  background:var(--cream);
+  transform:translateY(20px);
+  transition:var(--ease);
+}
+.modal-backdrop.open .checkout-modal{transform:translateY(0)}
+.checkout-modal h2{
+  margin:12px 0;
+  font-family:var(--serif);
+  font-size:45px;
+  font-weight:400;
+  line-height:1;
+}
+.checkout-modal p{
+  margin:15px 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+.checkout-summary{
+  margin:25px 0;
+  padding:18px;
+  background:var(--white);
+}
+.checkout-summary-row{
+  display:flex;
+  justify-content:space-between;
+  padding:7px 0;
+  color:var(--muted);
+  font-size:11px;
+}
+.checkout-summary-row.total{
+  margin-top:8px;
+  padding-top:14px;
+  border-top:1px solid #E5D9CE;
+  color:var(--brown);
+  font-family:var(--serif);
+  font-size:23px;
+}
+.demo-notice{
+  margin:20px 0;
+  padding:14px;
+  border:1px solid #D8BBAA;
+  background:#F5E6DD;
+  color:#76554C;
+  font-size:10px;
+  line-height:1.8;
+}
+.checkout-modal .button{width:100%}
+.checkout-close{
+  display:block;
+  margin:15px auto 0;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+  text-decoration:underline;
+}
+
+/* Responsive */
+
+@media(max-width:950px){
+  .nav-links{gap:16px}
+  .brand{width:145px}
+  .footer-main{grid-template-columns:1.4fr 1fr 1fr}
+  .founder-grid{gap:45px}
+}
+@media(max-width:700px){
+  .nav{min-height:72px}
+  .menu-toggle{
+    display:block;
+    justify-self:start;
+  }
+  .brand{
+    width:125px;
+    height:63px;
+  }
+  .nav-right>a{display:none}
+  .nav-links{
+    position:fixed;
+    top:72px;
+    left:0;
+    width:100%;
+    height:calc(100dvh - 72px);
+    padding:55px 30px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    gap:35px;
+    background:var(--cream);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-10px);
+    transition:var(--ease);
+  }
+  .nav-links.open{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .nav-links a{
+    font-family:var(--serif);
+    font-size:30px;
+    letter-spacing:.04em;
+    text-transform:none;
+  }
+  .cart-button{font-size:8px}
+  .hero{
+    min-height:690px;
+    align-items:flex-end;
+  }
+  .hero-image{object-position:57% center}
+  .hero::after{
+    background:linear-gradient(
+      0deg,
+      rgba(35,22,18,.78),
+      rgba(35,22,18,.25) 75%,
+      rgba(35,22,18,.06)
+    );
+  }
+  .hero-content{padding:80px 0 100px}
+  .hero h1{font-size:clamp(66px,16vw,100px)}
+  .hero-note{display:none}
+  .statement{padding:80px 20px}
+  .shop{padding:80px 0}
+  .shop-product-intro,
+  .detail-feature,
+  .intimacy-grid,
+  .lip-detail,
+  .founder-grid,
+  .editorial{grid-template-columns:1fr}
+  .shop-product-intro{
+    gap:15px;
+    margin:35px 0 50px;
+  }
+  .shop-product-image{
+    min-height:330px;
+    object-fit:cover;
+  }
+  .shade-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  .shade-image{height:230px}
+  .shade-info{padding:16px}
+  .shade-name{font-size:27px}
+  .quiz-section{padding:80px 15px}
+  .quiz-question{font-size:29px}
+  .quiz-options{grid-template-columns:1fr}
+  .detail-feature-image{
+    min-height:450px;
+    max-height:580px;
+  }
+  .detail-feature-copy{padding:65px 7%}
+  .intimacy{padding:80px 0}
+  .intimacy-grid{gap:35px}
+  .intimacy-image{height:470px}
+  .lip-detail-image{min-height:420px}
+  .lip-detail-copy{padding:65px 7%}
+  .founder-page{padding:80px 0}
+  .founder-main{height:570px}
+  .editorial-image{min-height:470px}
+  .editorial-copy{padding:65px 7%}
+  .story-strip{padding:80px 0}
+  .story-pair{
+    grid-template-columns:1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  .story-card,.story-card img{min-height:470px}
+  .full-image{height:560px}
+  .newsletter{padding:80px 20px}
+  .footer-main{
+    grid-template-columns:1fr 1fr;
+    gap:40px 25px;
+  }
+  .footer-brand{grid-column:span 2}
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+  }
+  .checkout-modal{padding:28px}
+}
+@media(max-width:390px){
+  .footer-main{grid-template-columns:1fr}
+  .footer-brand{grid-column:auto}
+  .shade-name{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  A little more luminous. A little more you.
+</div>
+
+<header class="header">
+  <nav class="nav" aria-label="Main navigation">
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#founder">Our Founder</a></li>
+      <li><a href="#campaign">The Campaign</a></li>
+      <li><a href="#shade-quiz">Find Your Shade</a></li>
+    </ul>
+
+    <a href="#" class="brand" aria-label="Veliora home">
+      <img src="images/logo1.png" alt="Veliora">
+    </a>
+
+    <div class="nav-right">
+      <a href="#newsletter">Discover</a>
+      <button class="cart-button" id="openCart">
+        Bag <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <img class="hero-image"
+         src="images/image6.png"
+         alt="Veliora golden-hour beauty campaign">
+
+    <div class="hero-content">
+      <span class="eyebrow">The Art of Radiance</span>
+
+      <h1>
+        A little more
+        <em>luminous.</em>
+      </h1>
+
+      <p class="hero-copy">
+        Gorgeous is a feeling. Confidence is the secret.
+        And a little extra shine never hurt anybody.
+        Welcome to Veliora.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#shop" class="button button-light">
+          Discover the Collection
+        </a>
+        <a href="#founder" class="button button-outline">
+          Meet the Founder
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-note">VELIORA · EST. BEAUTY</div>
+  </section>
+
+  <!-- BRAND STATEMENT -->
+
+  <section class="statement reveal">
+    <span class="eyebrow">The Veliora Philosophy</span>
+
+    <h2>
+      A touch of elegance.
+      A moment of <em>radiance.</em>
+      A beauty all your own.
+    </h2>
+
+    <div class="gold-line" style="margin:30px auto;"></div>
+
+    <p>
+      Inspired by the warmth of golden hour and the confidence
+      of a woman who knows exactly who she is, Veliora celebrates
+      beauty in every detail.
+    </p>
+  </section>
+
+  <!-- SHOP -->
+
+  <section class="shop" id="shop">
+    <div class="container">
+
+      <div class="shop-heading reveal">
+        <span class="eyebrow">The Signature Collection</span>
+
+        <h2 class="heading">
+          Meet your new<br>favorite gloss.
+        </h2>
+
+        <p class="description">
+          Six shades. Six personalities. One little touch of
+          luminosity. Find the gloss that feels like you.
+        </p>
+      </div>
+
+      <img class="shop-product-image reveal"
+           src="images/image1.png"
+           alt="The Veliora Lip Gloss Collection">
+
+      <div class="shop-product-intro reveal">
+        <div>
+          <span class="eyebrow">The Lip Gloss Collection</span>
+          <h3>One gloss.<br>Endless moments.</h3>
+        </div>
+
+        <p>
+          From barely-there shimmer to rich, warm color,
+          every shade has its own character. Some are sweet.
+          Some are bold. Some know how to make an entrance.
+          Which one are you?
+        </p>
+      </div>
+
+      <div class="shade-heading reveal">
+        <span class="eyebrow">Six Shades, Six Stories</span>
+        <h3>The Signature Collection</h3>
+        <p>Choose a shade to discover it or add it to your bag.</p>
+      </div>
+
+      <div class="shade-grid" id="shadeGrid">
+
+        <article class="shade-card reveal" data-index="0">
+          <div class="shade-image-wrap" style="--shade:#F5E1CF">
+            <img class="shade-image"
+                 src="images/lumen.png"
+                 alt="Lumen clear glow lip gloss">
+          </div>
+
+          <div class="shade-info">
+            <div class="shade-topline">
+              <h3 class="shade-name">Lumen</h3>
+              <span class="shade-family">Clear glow</span>
+            </div>
+
+            <p class="shade-description">
+              A delicate champagne glow with a luminous,
+              barely-there finish. The kind of effortless
+              beauty that makes people look twice.
+            </p>
+
+            <p class="shade-personality">
+              “Quiet confidence. Very loud entrance.”
+            </p>
+
+            <span class="shade-code">#F5E1CF</span>
+            <button class="shade-select" data-select="0">
+              Choose Lumen
+            </button>
+          </div>
+        </article>
+
+        <article class="shade-card reveal" data-index="1">
+          <div class="shade-image-wrap" style="--shade:#F58D8D">
+            <img class="shade-image"
+                 src="images/rose.png"
+                 alt="Rosé petal pink lip gloss">
+          </div>
+
+          <div class="shade-info">
+            <div class="shade-topline">
+              <h3 class="shade-name">Rosé</h3>
+              <span class="shade-family">Petal pink</span>
+            </div>
+
+            <p class="shade-description">
+              A soft, romantic pink with a playful flush.
+              Sweet enough for a day out, stunning enough
+              to become your signature.
+            </p>
+
+            <p class="shade-personality">
+              “A hopeless romantic with excellent taste.”
+            </p>
+
+            <span class="shade-code">#F58D8D</span>
+            <button class="shade-select" data-select="1">
+              Choose Rosé
+            </button>
+          </div>
+        </article>
+
+        <article class="shade-card reveal" data-index="2">
+          <div class="shade-image-wrap" style="--shade:#F19279">
+            <img class="shade-image"
+                 src="images/solara.png"
+                 alt="Solara golden peach lip gloss">
+          </div>
+
+          <div class="shade-info">
+            <div class="shade-topline">
+              <h3 class="shade-name">Solara</h3>
+              <span class="shade-family">Golden peach</span>
+            </div>
+
+            <p class="shade-description">
+              A warm peachy glow inspired by late-afternoon
+              sunlight. Bright, radiant, and practically
+              impossible to ignore.
+            </p>
+
+            <p class="shade-personality">
+              “Sunshine with a little attitude.”
+            </p>
+
+            <span class="shade-code">#F19279</span>
+            <button class="shade-select" data-select="2">
+              Choose Solara
+            </button>
+          </div>
+        </article>
+
+        <article class="shade-card reveal" data-index="3">
+          <div class="shade-image-wrap" style="--shade:#C65F63">
+            <img class="shade-image"
+                 src="images/velvet.png"
+                 alt="Velvet dusty rose lip gloss">
+          </div>
+
+          <div class="shade-info">
+            <div class="shade-topline">
+              <h3 class="shade-name">Velvet</h3>
+              <span class="shade-family">Dusty rose</span>
+            </div>
+
+            <p class="shade-description">
+              A sophisticated muted rose with a polished,
+              timeless finish. Understated, but never
+              ordinary.
+            </p>
+
+            <p class="shade-personality">
+              “The mysterious one. Naturally.”
+            </p>
+
+            <span class="shade-code">#C65F63</span>
+            <button class="shade-select" data-select="3">
+              Choose Velvet
+            </button>
+          </div>
+        </article>
+
+        <article class="shade-card reveal" data-index="4">
+          <div class="shade-image-wrap" style="--shade:#BD363F">
+            <img class="shade-image"
+                 src="images/aurelia.png"
+                 alt="Aurelia sheer berry lip gloss">
+          </div>
+
+          <div class="shade-info">
+            <div class="shade-topline">
+              <h3 class="shade-name">Aurelia</h3>
+              <span class="shade-family">Sheer berry</span>
+            </div>
+
+            <p class="shade-description">
+              A deeper berry tone with a gorgeous, confident
+              presence. For the days when subtle simply
+              isn't the assignment.
+            </p>
+
+            <p class="shade-personality">
+              “Main character energy. No explanation.”
+            </p>
+
+            <span class="shade-code">#BD363F</span>
+            <button class="shade-select" data-select="4">
+              Choose Aurelia
+            </button>
+          </div>
+        </article>
+
+        <article class="shade-card reveal" data-index="5">
+          <div class="shade-image-wrap" style="--shade:#A5563A">
+            <img class="shade-image"
+                 src="images/cassia.png"
+                 alt="Cassia warm cocoa lip gloss">
+          </div>
+
+          <div class="shade-info">
+            <div class="shade-topline">
+              <h3 class="shade-name">Cassia</h3>
+              <span class="shade-family">Warm cocoa</span>
+            </div>
+
+            <p class="shade-description">
+              A rich, softly bronzed brown with a warm,
+              effortless finish. A little depth, a lot
+              of character.
+            </p>
+
+            <p class="shade-personality">
+              “Classic taste. Unforgettable presence.”
+            </p>
+
+            <span class="shade-code">#A5563A</span>
+            <button class="shade-select" data-select="5">
+              Choose Cassia
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="shop-actions reveal">
+        <span class="selected-shade-label">
+          Selected: <strong id="selectedShade">Lumen</strong>
+        </span>
+
+        <button class="button button-rose" id="addToCart">
+          Add to Bag · $18
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FIVE-QUESTION SHADE QUIZ -->
+
+  <section class="quiz-section" id="shade-quiz">
+    <div class="quiz-wrap">
+
+      <span class="eyebrow">A Little Personal Discovery</span>
+
+      <h2>Find your<br>Veliora shade.</h2>
+
+      <p class="quiz-intro">
+        Five questions. Six gorgeous possibilities.
+        Tell us a little about your style and we'll find
+        the shade that matches your personality.
+      </p>
+
+      <div class="quiz-card">
+
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quizProgress"></div>
+        </div>
+
+        <!-- QUESTION 1 -->
+
+        <div class="quiz-step active" data-step="0">
+          <span class="quiz-step-number">
+            Question 01 · Your everyday mood
+          </span>
+
+          <h3 class="quiz-question">
+            Which feeling sounds most like you?
+          </h3>
+
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="0">Soft and understated</button>
+            <button class="quiz-option" data-answer="1">Romantic and playful</button>
+            <button class="quiz-option" data-answer="2">Warm and optimistic</button>
+            <button class="quiz-option" data-answer="3">Elegant and mysterious</button>
+            <button class="quiz-option" data-answer="4">Confident and expressive</button>
+            <button class="quiz-option" data-answer="5">Cozy and grounded</button>
+          </div>
+        </div>
+
+        <!-- QUESTION 2 -->
+
+        <div class="quiz-step" data-step="1">
+          <span class="quiz-step-number">
+            Question 02 · Your color palette
+          </span>
+
+          <h3 class="quiz-question">
+            Which colors do you find yourself drawn to?
+          </h3>
+
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="0">Cream, champagne, and ivory</button>
+            <button class="quiz-option" data-answer="1">Petal pink and soft blush</button>
+            <button class="quiz-option" data-answer="2">Peach, coral, and gold</button>
+            <button class="quiz-option" data-answer="3">Muted rose and mauve</button>
+            <button class="quiz-option" data-answer="4">Berry, wine, and deep rose</button>
+            <button class="quiz-option" data-answer="5">Caramel, cocoa, and bronze</button>
+          </div>
+        </div>
+
+        <!-- QUESTION 3 -->
+
+        <div class="quiz-step" data-step="2">
+          <span class="quiz-step-number">
+            Question 03 · Your signature look
+          </span>
+
+          <h3 class="quiz-question">
+            What kind of finishing touch do you love?
+          </h3>
+
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="0">A barely-there glow</button>
+            <button class="quiz-option" data-answer="1">A sweet pop of pink</button>
+            <button class="quiz-option" data-answer="2">A sunlit, peachy warmth</button>
+            <button class="quiz-option" data-answer="3">A polished, timeless rose</button>
+            <button class="quiz-option" data-answer="4">A little more drama</button>
+            <button class="quiz-option" data-answer="5">A rich, natural warmth</button>
+          </div>
+        </div>
+
+        <!-- QUESTION 4 -->
+
+        <div class="quiz-step" data-step="3">
+          <span class="quiz-step-number">
+            Question 04 · Your perfect afternoon
+          </span>
+
+          <h3 class="quiz-question">
+            What does your ideal day look like?
+          </h3>
+
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="0">A peaceful afternoon and a good book</button>
+            <button class="quiz-option" data-answer="1">Coffee, flowers, and a little shopping</button>
+            <button class="quiz-option" data-answer="2">A sunny day somewhere beautiful</button>
+            <button class="quiz-option" data-answer="3">A lovely dinner and an elegant outfit</button>
+            <button class="quiz-option" data-answer="4">A spontaneous night out</button>
+            <button class="quiz-option" data-answer="5">A cozy afternoon with friends</button>
+          </div>
+        </div>
+
+        <!-- QUESTION 5 -->
+
+        <div class="quiz-step" data-step="4">
+          <span class="quiz-step-number">
+            Question 05 · Your final detail
+          </span>
+
+          <h3 class="quiz-question">
+            What do you want your signature shade to say?
+          </h3>
+
+          <div class="quiz-options">
+            <button class="quiz-option" data-answer="0">Effortless and luminous</button>
+            <button class="quiz-option" data-answer="1">Sweet and charming</button>
+            <button class="quiz-option" data-answer="2">Radiant and carefree</button>
+            <button class="quiz-option" data-answer="3">Elegant and intriguing</button>
+            <button class="quiz-option" data-answer="4">Bold and unforgettable</button>
+            <button class="quiz-option" data-answer="5">Warm and timeless</button>
+          </div>
+        </div>
+
+        <div class="quiz-controls" id="quizControls">
+          <button class="button button-outline" id="quizBack" disabled>
+            Back
+          </button>
+
+          <button class="button button-rose" id="quizNext" disabled>
+            Next
+          </button>
+        </div>
+
+        <!-- QUIZ RESULT -->
+
+        <div class="quiz-result" id="quizResult">
+          <span class="eyebrow">Your Veliora Match</span>
+
+          <img id="quizResultImage"
+               src="images/lumen.png"
+               alt="Your recommended Veliora shade">
+
+          <h3 id="quizResultName">Lumen</h3>
+
+          <p id="quizResultDescription"></p>
+
+          <button class="button button-rose" id="quizAdd">
+            Add Your Shade to Bag · $18
+          </button>
+
+          <button class="checkout-close" id="quizRestart">
+            Take the quiz again
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL PRODUCT DETAIL -->
+
+  <section class="detail-feature">
+    <div class="detail-feature-image">
+      <img src="images/image3.png"
+           alt="Veliora golden-hour beauty campaign portrait">
+    </div>
+
+    <div class="detail-feature-copy reveal">
+      <span class="eyebrow">The Veliora Feeling</span>
+
+      <h2>Beauty that<br>feels like you.</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        A personal expression of beauty, confidence, and
+        individuality. Veliora is made for the moments
+        when you feel most yourself.
+      </p>
+
+      <a href="#shop" class="button button-outline">
+        Explore the Shades
+      </a>
+    </div>
+  </section>
+
+  <!-- CLOSE MOMENTS -->
+
+  <section class="intimacy">
+    <div class="container intimacy-grid">
+
+      <div class="reveal">
+        <img class="intimacy-image"
+             src="images/image8.png"
+             alt="Veliora romantic golden-hour campaign">
+      </div>
+
+      <div class="intimacy-copy reveal">
+        <span class="eyebrow">Made for Close Moments</span>
+
+        <h2>A little more<br>kissable.</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+          Some moments deserve a little extra shine.
+          The spontaneous smiles, the close-up moments,
+          and the memories that stay with you.
+        </p>
+
+        <div class="kiss-note">
+          <span>✧</span> Good for kissing
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIP DETAIL -->
+
+  <section class="lip-detail">
+    <div class="lip-detail-image">
+      <img src="images/image4.png"
+           alt="A close-up of luminous Veliora lip gloss">
+    </div>
+
+    <div class="lip-detail-copy reveal">
+      <span class="eyebrow">The Finish</span>
+
+      <h2>A closer look<br>at the glow.</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        Gloss, light, and a hint of color.
+        A little detail that makes the whole look
+        feel complete.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOUNDER PAGE -->
+
+  <section class="founder-page" id="founder">
+    <div class="container founder-grid">
+
+      <div class="founder-image-wrap reveal">
+        <img class="founder-main"
+             src="images/image19.png"
+             alt="Veliora Watson, founder of Veliora, wearing an elegant black suit">
+      </div>
+
+      <div class="founder-copy reveal">
+        <span class="eyebrow">The Woman Behind the Brand</span>
+
+        <h2>Meet<br>Veliora Watson.</h2>
+
+        <div class="gold-line"></div>
+
+        <p class="founder-intro">
+          A little elegance. A little attitude.
+          And absolutely no interest in being ordinary.
+        </p>
+
+        <p>
+          Veliora Watson founded Veliora with a love for
+          beautiful details, unforgettable presentation,
+          and the kind of confidence that doesn't need
+          to announce itself.
+        </p>
+
+        <p>
+          Her vision was simple: create a beauty world
+          that feels polished, expressive, and a little
+          unexpected. A place where every shade has a
+          personality and every detail has a purpose.
+        </p>
+
+        <p>
+          She believes beauty should be fun, personal,
+          and never too serious. Rules are useful.
+          Breaking a few style rules is even better.
+        </p>
+
+        <div class="signature">Veliora Watson</div>
+        <div class="founder-title">Founder & CEO, Veliora</div>
+
+        <div class="founder-quote">
+          <p>
+            “I wanted to create something that feels
+            like your favorite outfit, your favorite
+            song, and your favorite version of yourself
+            all at once. A little bold, a little playful,
+            and always unmistakably you.”
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOUNDER EDITORIAL -->
+
+  <section class="editorial">
+    <div class="editorial-image">
+      <img src="images/image13.png"
+           alt="Veliora Watson in an elegant black suit">
+    </div>
+
+    <div class="editorial-copy reveal">
+      <span class="eyebrow">A Note from Our Founder</span>
+
+      <h2>Beauty begins<br>with you.</h2>
+
+      <p>
+        You don't need permission to stand out.
+        You don't need to follow every trend.
+        Find your own style, own your confidence,
+        and leave a little sparkle wherever you go.
+      </p>
+
+      <a href="#shop" class="button button-light">
+        Discover Veliora
+      </a>
+    </div>
+  </section>
+
+  <!-- CAMPAIGN STORIES -->
+
+  <section class="story-strip" id="campaign">
+    <div class="container">
+
+      <div class="story-strip-heading reveal">
+        <span class="eyebrow">The Veliora World</span>
+        <h2>Captured in light.</h2>
+      </div>
+
+      <div class="story-pair">
+
+        <article class="story-card reveal">
+          <img src="images/image5.png"
+               alt="Veliora golden-hour portrait">
+
+          <div class="story-caption">
+            <span>The Art of Radiance</span>
+            <h3>Golden hour, always.</h3>
+          </div>
+        </article>
+
+        <article class="story-card reveal">
+          <img src="images/image7.png"
+               alt="Veliora campaign portrait">
+
+          <div class="story-caption">
+            <span>A Signature Look</span>
+            <h3>Effortless luminosity.</h3>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="story-pair">
+
+        <article class="story-card reveal">
+          <img src="images/image9.png"
+               alt="Close-up of glossy lips">
+
+          <div class="story-caption">
+            <span>The Little Details</span>
+            <h3>Made to shine.</h3>
+          </div>
+        </article>
+
+        <article class="story-card reveal">
+          <img src="images/image10.png"
+               alt="Veliora lip gloss campaign">
+
+          <div class="story-caption">
+            <span>The Collection</span>
+            <h3>Your signature shade.</h3>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-feature">
+    <div class="detail-feature-image">
+      <img src="images/image11.png"
+           alt="Veliora beauty editorial">
+    </div>
+
+    <div class="detail-feature-copy reveal">
+      <span class="eyebrow">Beauty in Every Detail</span>
+
+      <h2>Your moment.<br>Your radiance.</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        From the first touch to the final detail,
+        Veliora is inspired by the little things
+        that make beauty feel extraordinary.
+      </p>
+
+      <a href="#shop" class="button button-outline">
+        Find Your Shade
+      </a>
+    </div>
+  </section>
+
+  <section class="full-image">
+    <img src="images/image12.png"
+         alt="Veliora editorial beauty portrait">
+
+    <div class="full-image-caption">
+      A little more luminous.
+    </div>
+  </section>
+
+  <section class="story-strip">
+    <div class="container">
+
+      <div class="story-strip-heading reveal">
+        <span class="eyebrow">A Study in Beauty</span>
+        <h2>The little things.</h2>
+      </div>
+
+      <div class="story-pair">
+
+        <article class="story-card reveal">
+          <img src="images/image14.png"
+               alt="Veliora beauty collection">
+
+          <div class="story-caption">
+            <span>Beyond the Gloss</span>
+            <h3>A world of beauty.</h3>
+          </div>
+        </article>
+
+        <article class="story-card reveal">
+          <img src="images/image15.png"
+               alt="Veliora editorial campaign">
+
+          <div class="story-caption">
+            <span>The Veliora Mood</span>
+            <h3>Softness meets statement.</h3>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="story-pair">
+
+        <article class="story-card reveal">
+          <img src="images/image16.png"
+               alt="Veliora romantic beauty campaign">
+
+          <div class="story-caption">
+            <span>A Moment to Remember</span>
+            <h3>Made to be remembered.</h3>
+          </div>
+        </article>
+
+        <article class="story-card reveal">
+          <img src="images/image17.png"
+               alt="Veliora beauty editorial">
+
+          <div class="story-caption">
+            <span>The Veliora Look</span>
+            <h3>Your own kind of luminous.</h3>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-feature">
+    <div class="detail-feature-image">
+      <img src="images/image18.png"
+           alt="Veliora close-up beauty campaign">
+    </div>
+
+    <div class="detail-feature-copy reveal">
+      <span class="eyebrow">The Finishing Touch</span>
+
+      <h2>Just a little<br>more shine.</h2>
+
+      <div class="gold-line"></div>
+
+      <p>
+        A final touch of luminosity.
+        An unmistakably Veliora feeling.
+      </p>
+
+      <a href="#shop" class="button button-outline">
+        Shop the Collection
+      </a>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+
+  <section class="newsletter" id="newsletter">
+    <span class="eyebrow">Stay Connected</span>
+
+    <h2>Stay luminous.</h2>
+
+    <p>
+      Be among the first to discover new collections,
+      campaign stories, and the latest from Veliora.
+    </p>
+
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email"
+             id="newsletterEmail"
+             placeholder="YOUR EMAIL ADDRESS"
+             aria-label="Your email address"
+             required>
+
+      <button type="submit">Subscribe ↗</button>
+    </form>
+
+    <div class="newsletter-message" id="newsletterMessage"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <img src="images/logo2.png" alt="Veliora">
+        <p>A little more luminous.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#shop">The Collection</a></li>
+          <li><a href="#campaign">Campaigns</a></li>
+          <li><a href="#founder">Our Founder</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Veliora</h4>
+        <ul>
+          <li><a href="#founder">Meet Veliora Watson</a></li>
+          <li><a href="#shop">Lip Gloss</a></li>
+          <li><a href="#newsletter">Stay Connected</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#shade-quiz">Find Your Shade</a></li>
+          <li><a href="#campaign">The Veliora World</a></li>
+          <li><a href="#shop">Shop Now</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 VELIORA. ALL RIGHTS RESERVED.</span>
+      <span>A LITTLE MORE LUMINOUS.</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- CART -->
+
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer"
+       id="cartDrawer"
+       aria-label="Shopping bag"
+       aria-hidden="true">
+
+  <div class="cart-header">
+    <h2>Your Bag</h2>
+    <button class="close-cart" id="closeCart" aria-label="Close bag">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      Your bag is waiting for a little glow.
+    </div>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <strong id="cartTotal">$0.00</strong>
+    </div>
+
+    <button class="button button-rose" id="checkoutButton">
+      Continue to Checkout
+    </button>
+
+    <p class="cart-note">
+      This is a demonstration store. No real purchase will be made.
+    </p>
+  </div>
+
+</aside>
+
+<!-- PRETEND CHECKOUT -->
+
+<div class="modal-backdrop" id="checkoutBackdrop">
+
+  <div class="checkout-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="checkoutTitle">
+
+    <span class="eyebrow">A Veliora Moment</span>
+
+    <h2 id="checkoutTitle">Your glow awaits.</h2>
+
+    <p>
+      Take one last look at your selection.
+      This is a pretend checkout demonstration.
+    </p>
+
+    <div class="checkout-summary" id="checkoutSummary"></div>
+
+    <div class="demo-notice">
+      <strong>Demo checkout only.</strong><br>
+      This website is a visual shopping experience.
+      No payment is processed, no order is submitted,
+      and no payment or personal details are collected.
+    </div>
+
+    <button class="button button-rose" id="completeDemo">
+      Complete Demo Order
+    </button>
+
+    <button class="checkout-close" id="cancelCheckout">
+      Return to shopping
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+/* SHADE DATA */
+
+const shades = [
+  {
+    name:"Lumen",
+    family:"Clear glow",
+    color:"#F5E1CF",
+    price:18,
+    image:"images/lumen.png",
+    description:"A delicate champagne glow with a luminous, barely-there finish. The kind of effortless beauty that makes people look twice.",
+    personality:"Quiet confidence. Very loud entrance."
+  },
+  {
+    name:"Rosé",
+    family:"Petal pink",
+    color:"#F58D8D",
+    price:18,
+    image:"images/rose.png",
+    description:"A soft, romantic pink with a playful flush. Sweet enough for a day out, stunning enough to become your signature.",
+    personality:"A hopeless romantic with excellent taste."
+  },
+  {
+    name:"Solara",
+    family:"Golden peach",
+    color:"#F19279",
+    price:18,
+    image:"images/solara.png",
+    description:"A warm peachy glow inspired by late-afternoon sunlight. Bright, radiant, and practically impossible to ignore.",
+    personality:"Sunshine with a little attitude."
+  },
+  {
+    name:"Velvet",
+    family:"Dusty rose",
+    color:"#C65F63",
+    price:18,
+    image:"images/velvet.png",
+    description:"A sophisticated muted rose with a polished, timeless finish. Understated, but never ordinary.",
+    personality:"The mysterious one. Naturally."
+  },
+  {
+    name:"Aurelia",
+    family:"Sheer berry",
+    color:"#BD363F",
+    price:18,
+    image:"images/aurelia.png",
+    description:"A deeper berry tone with a gorgeous, confident presence. For the days when subtle simply isn't the assignment.",
+    personality:"Main character energy. No explanation."
+  },
+  {
+    name:"Cassia",
+    family:"Warm cocoa",
+    color:"#A5563A",
+    price:18,
+    image:"images/cassia.png",
+    description:"A rich, softly bronzed brown with a warm, effortless finish. A little depth, a lot of character.",
+    personality:"Classic taste. Unforgettable presence."
+  }
+];
+
+let selectedShade = 0;
+let cart = [];
+
+/* SHADE SELECTION */
+
+const shadeCards = document.querySelectorAll(".shade-card");
+const selectedShadeLabel = document.getElementById("selectedShade");
+
+function selectShade(index) {
+  selectedShade = index;
+
+  shadeCards.forEach((card,i) => {
+    card.classList.toggle("selected",i === index);
+  });
+
+  selectedShadeLabel.textContent = shades[index].name;
+}
+
+document.querySelectorAll("[data-select]").forEach(button => {
+  button.addEventListener("click",() => {
+    selectShade(Number(button.dataset.select));
+  });
+});
+
+/* ADD TO CART */
+
+function addShadeToCart(index) {
+  const shade = shades[index];
+  const existing = cart.find(item => item.name === shade.name);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({...shade,quantity:1});
+  }
+
+  updateCart();
+  openCart();
+}
+
+document.getElementById("addToCart").addEventListener("click",() => {
+  addShadeToCart(selectedShade);
+});
+
+/* CART RENDERING */
+
+function updateCart() {
+  const cartItems = document.getElementById("cartItems");
+
+  const count = cart.reduce(
+    (sum,item) => sum + item.quantity,0
+  );
+
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent =
+    "$" + total.toFixed(2);
+
+  if (!cart.length) {
+    cartItems.innerHTML =
+      '<div class="empty-cart">Your bag is waiting for a little glow.</div>';
+    return;
+  }
+
+  cartItems.innerHTML = cart.map((item,index) => `
+    <div class="cart-item">
+
+      <div class="cart-item-swatch"
+           style="--item-color:${item.color}"></div>
+
+      <div>
+        <h3>${item.name}</h3>
+        <p>${item.family} · Veliora Lip Gloss</p>
+
+        <div class="quantity-controls">
+
+          <button data-action="decrease"
+                  data-index="${index}"
+                  aria-label="Decrease quantity">−</button>
+
+          <span>${item.quantity}</span>
+
+          <button data-action="increase"
+                  data-index="${index}"
+                  aria-label="Increase quantity">+</button>
+
+          <button class="remove-item"
+                  data-action="remove"
+                  data-index="${index}">
+            Remove
+          </button>
+
+        </div>
+      </div>
+
+      <div class="cart-item-price">
+        $${(item.price * item.quantity).toFixed(2)}
+      </div>
+
+    </div>
+  `).join("");
+}
+
+document.getElementById("cartItems").addEventListener("click",event => {
+
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const index = Number(button.dataset.index);
+  const action = button.dataset.action;
+
+  if (action === "increase") {
+    cart[index].quantity += 1;
+  }
+
+  if (action === "decrease") {
+    cart[index].quantity -= 1;
+
+    if (cart[index].quantity <= 0) {
+      cart.splice(index,1);
+    }
+  }
+
+  if (action === "remove") {
+    cart.splice(index,1);
+  }
+
+  updateCart();
+});
+
+/* CART DRAWER */
+
+const cartDrawer = document.getElementById("cartDrawer");
+const cartOverlay = document.getElementById("cartOverlay");
+
+function openCart() {
+  cartDrawer.classList.add("open");
+  cartOverlay.classList.add("open");
+
+  cartDrawer.setAttribute("aria-hidden","false");
+  document.body.classList.add("cart-open");
+}
+
+function closeCart() {
+  cartDrawer.classList.remove("open");
+  cartOverlay.classList.remove("open");
+
+  cartDrawer.setAttribute("aria-hidden","true");
+  document.body.classList.remove("cart-open");
+}
+
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+cartOverlay.addEventListener("click",closeCart);
+
+/* PRETEND CHECKOUT */
+
+const checkoutBackdrop = document.getElementById("checkoutBackdrop");
+const checkoutSummary = document.getElementById("checkoutSummary");
+
+document.getElementById("checkoutButton").addEventListener("click",() => {
+
+  if (!cart.length) {
+    alert("Your bag is empty. Choose a shade first!");
+    return;
+  }
+
+  const subtotal = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  checkoutSummary.innerHTML = `
+    ${cart.map(item => `
+      <div class="checkout-summary-row">
+        <span>${item.name} × ${item.quantity}</span>
+        <span>$${(item.price * item.quantity).toFixed(2)}</span>
+      </div>
+    `).join("")}
+
+    <div class="checkout-summary-row total">
+      <span>Total</span>
+      <strong>$${subtotal.toFixed(2)}</strong>
+    </div>
+  `;
+
+  closeCart();
+  checkoutBackdrop.classList.add("open");
+});
+
+document.getElementById("cancelCheckout").addEventListener("click",() => {
+  checkoutBackdrop.classList.remove("open");
+});
+
+document.getElementById("completeDemo").addEventListener("click",() => {
+
+  checkoutBackdrop.classList.remove("open");
+
+  cart = [];
+  updateCart();
+
+  alert(
+    "Thank you for visiting Veliora! Your demo order is complete. No payment was taken and no real order was placed."
+  );
+});
+
+checkoutBackdrop.addEventListener("click",event => {
+  if (event.target === checkoutBackdrop) {
+    checkoutBackdrop.classList.remove("open");
+  }
+});
+
+/* FIVE-QUESTION SHADE QUIZ */
+
+let quizStep = 0;
+let quizAnswers = [null,null,null,null,null];
+
+const quizSteps = [...document.querySelectorAll(".quiz-step")];
+const quizProgress = document.getElementById("quizProgress");
+const quizNext = document.getElementById("quizNext");
+const quizBack = document.getElementById("quizBack");
+const quizControls = document.getElementById("quizControls");
+const quizResult = document.getElementById("quizResult");
+
+let quizRecommended = 0;
+
+function showQuizStep() {
+
+  quizSteps.forEach((step,index) => {
+    step.classList.toggle("active",index === quizStep);
+  });
+
+  quizProgress.style.width =
+    ((quizStep + 1) / 5 * 100) + "%";
+
+  quizBack.disabled = quizStep === 0;
+  quizBack.style.opacity = quizStep === 0 ? ".35" : "1";
+
+  quizNext.textContent =
+    quizStep === 4 ? "See My Shade" : "Next";
+
+  quizNext.disabled = quizAnswers[quizStep] === null;
+
+  quizSteps.forEach((step,index) => {
+    step.querySelectorAll(".quiz-option").forEach(option => {
+      option.classList.toggle(
+        "chosen",
+        Number(option.dataset.answer) === quizAnswers[index]
+      );
+    });
+  });
+}
+
+quizSteps.forEach((step,stepIndex) => {
+
+  step.querySelectorAll(".quiz-option").forEach(option => {
+
+    option.addEventListener("click",() => {
+
+      quizAnswers[stepIndex] = Number(option.dataset.answer);
+
+      step.querySelectorAll(".quiz-option").forEach(item => {
+        item.classList.remove("chosen");
+      });
+
+      option.classList.add("chosen");
+      quizNext.disabled = false;
+    });
+
+  });
+
+});
+
+/* Calculate the most frequently selected shade.
+   In a tie, the first matching shade wins. */
+
+function calculateQuizResult() {
+
+  const totals = [0,0,0,0,0,0];
+
+  quizAnswers.forEach(answer => {
+    if (answer !== null) {
+      totals[answer] += 1;
+    }
+  });
+
+  quizRecommended = totals.indexOf(Math.max(...totals));
+
+  const match = shades[quizRecommended];
+
+  document.getElementById("quizResultImage").src = match.image;
+  document.getElementById("quizResultImage").alt =
+    match.name + " lip gloss";
+
+  document.getElementById("quizResultName").textContent =
+    match.name;
+
+  document.getElementById("quizResultDescription").textContent =
+    match.description + " " + match.personality;
+
+  quizSteps.forEach(step => {
+    step.classList.remove("active");
+  });
+
+  quizControls.style.display = "none";
+  quizResult.classList.add("show");
+  quizProgress.style.width = "100%";
+}
+
+quizNext.addEventListener("click",() => {
+
+  if (quizAnswers[quizStep] === null) return;
+
+  if (quizStep < 4) {
+    quizStep += 1;
+    showQuizStep();
+  } else {
+    calculateQuizResult();
+  }
+
+});
+
+quizBack.addEventListener("click",() => {
+
+  if (quizStep > 0) {
+    quizStep -= 1;
+    showQuizStep();
+  }
+
+});
+
+document.getElementById("quizAdd").addEventListener("click",() => {
+  addShadeToCart(quizRecommended);
+});
+
+document.getElementById("quizRestart").addEventListener("click",() => {
+
+  quizStep = 0;
+  quizAnswers = [null,null,null,null,null];
+
+  quizResult.classList.remove("show");
+  quizControls.style.display = "flex";
+
+  showQuizStep();
+
+});
+
+showQuizStep();
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",() => {
+
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded",String(isOpen));
+  document.body.classList.toggle("menu-open",isOpen);
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click",() => {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded","false");
+    document.body.classList.remove("menu-open");
+
+  });
+
+});
+
+/* NEWSLETTER DEMO */
+
+document.getElementById("newsletterForm").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  const email = document.getElementById("newsletterEmail");
+  const message = document.getElementById("newsletterMessage");
+
+  if (!email.checkValidity()) {
+    email.reportValidity();
+    return;
+  }
+
+  message.textContent =
+    "Thank you. You're on the list for a little more luminosity.";
+
+  email.value = "";
+
+});
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },{threshold:.12});
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+
+}
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown",event => {
+
+  if (event.key === "Escape") {
+
+    closeCart();
+
+    checkoutBackdrop.classList.remove("open");
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded","false");
+
+    document.body.classList.remove("menu-open");
+
+  }
+
+});
+
+/* INITIALIZE */
+
+selectShade(0);
+updateCart();
+
+</script>
+
+</body>
+</html>
